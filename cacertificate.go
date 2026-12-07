@@ -65,8 +65,7 @@ func LintCACertificate(der []byte, ctx *Context) []Finding {
 	// TODO [CQRP 2.4.3.1]: sigAlg in the Merkle Tree CA extension MUST be
 	// ML-DSA-44 with parameters absent.
 	// TODO [CQRP 2.4.3.1]: keyUsage MUST be critical.
-	// TODO [CQRP 2.4.3.1] (ctx.Cosigners): keyUsage MUST assert cRLSign if the
-	// issuer's max_cert_lifetime_seconds exceeds 7 days.
+	// TODO [CQRP 2.4.3.1]: keyUsage MUST assert cRLSign.
 	// TODO [CQRP 2.4.3.1]: Do not apply the BR 6.1.5 and 7.1.3 algorithm and key
 	// size checks to ML-DSA keys; MTC CA Operators are exempt.
 

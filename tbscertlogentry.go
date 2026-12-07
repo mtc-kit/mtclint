@@ -1,7 +1,8 @@
 package mtclint
 
 // LintTBSCertificateLogEntry lints a DER-encoded TBSCertificateLogEntry,
-// including its outer SEQUENCE tag and length. To lint tbs_cert_entry_data
+// including its outer SEQUENCE tag and length (the contents of a PEM
+// "TBS CERTIFICATE LOG ENTRY" block). To lint tbs_cert_entry_data
 // from an MTCLogEntry, use LintMTCLogEntry. ctx may be nil.
 func LintTBSCertificateLogEntry(der []byte, ctx *Context) []Finding {
 	var findings []Finding
@@ -63,6 +64,11 @@ func LintTBSCertificateLogEntry(der []byte, ctx *Context) []Finding {
 	// TODO [CQRP 2.4.3.2]: certificatePolicies MUST include the policyIdentifier
 	// field and MUST assert a BR Reserved Certificate Policy Identifier.
 	// TODO [CQRP 2.4.3.2]: certificatePolicies SHOULD only assert 2.23.140.1.2.1.
+	// TODO [CQRP 2.4.3.2]: keyUsage MUST be present and critical.
+	// TODO [CQRP 2.4.3.2]: keyUsage MUST only assert digitalSignature.
+	// TODO [CQRP 2.4.3.2] (needs the first CA cosigner checkpoint signing time):
+	// notBefore MUST be no more than 24 hours before, and not after, the first
+	// checkpoint signature that includes the entry.
 	// TODO [CQRP 2.4.3.2]: extKeyUsage MUST be present and non-critical.
 	// TODO [CQRP 2.4.3.2]: extKeyUsage MUST only include id-kp-serverAuth
 	// (1.3.6.1.5.5.7.3.1).
@@ -78,13 +84,14 @@ func LintTBSCertificateLogEntry(der []byte, ctx *Context) []Finding {
 
 	// TODO [CQRP 2.6.2]: MTC CAs MUST NOT issue Subordinate CA certificates;
 	// basicConstraints cA MUST NOT be TRUE.
-	// TODO [CQRP 2.6.2]: validity period MUST NOT exceed 47 days.
-	// TODO [CQRP 2.6.2] (ctx.Cosigners): validity period MUST NOT exceed the
-	// issuer's max_cert_lifetime_seconds (7 days for Active CA Cosigner #1).
+	// TODO [CQRP 2.4.3.2, 2.6.2]: notAfter - notBefore MUST NOT exceed 47 days.
+	// TODO [CQRP 2.4.3.2, 2.6.2] (ctx.Cosigners): notAfter - notBefore MUST NOT
+	// exceed the issuer's max_cert_lifetime_seconds (7 days for Active CA
+	// Cosigner #1).
 	// TODO [CQRP 2.3.2] (ctx.Profile): Fields and extensions not enumerated in
-	// the CA's machine-readable certificate profile MUST NOT be present.
-	// TODO [CQRP 2.4.4] (ctx.Profile): The entry MUST conform to the
-	// machine-readable certificate profile in effect at the time of issuance.
+	// the CA's published certificate profile MUST NOT be present.
+	// TODO [CQRP 2.4.4] (ctx.Profile): Pre-issuance linting SHOULD block entries
+	// that do not conform to the certificate profile in effect at issuance.
 
 	return findings
 }

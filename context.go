@@ -23,12 +23,20 @@ type Context struct {
 	Now          time.Time
 }
 
-// CosignerList is Chrome's cosigners.json.
+// CosignerList is Chrome's cosigners.json
+// (https://www.gstatic.com/mtcs/cosigners/v1/cosigners_schema.json).
 type CosignerList struct {
 	Timestamp time.Time  `json:"timestamp"`
 	Version   string     `json:"version"`
+	Operators []Operator `json:"operators"`
 	Issuers   []Cosigner `json:"issuers"`
 	Mirrors   []Cosigner `json:"mirrors"`
+}
+
+// Operator is a cosigner operator in cosigners.json.
+type Operator struct {
+	Name  string   `json:"name"`
+	Email []string `json:"email"`
 }
 
 // Cosigner is an issuer (CA cosigner) or mirror entry in cosigners.json.
@@ -36,11 +44,14 @@ type Cosigner struct {
 	FriendlyName           string           `json:"friendly_name"`
 	BaseID                 string           `json:"base_id"`
 	BaseURL                string           `json:"base_url"`
+	SubmissionPrefix       string           `json:"submission_prefix,omitempty"`
 	Type                   string           `json:"type"`
 	Realm                  string           `json:"realm"`
 	KeySHA256              string           `json:"key_sha256"`
+	SpecVersion            string           `json:"spec_version,omitempty"`
 	MaxCertLifetimeSeconds int64            `json:"max_cert_lifetime_seconds,omitempty"`
 	MinLogNumber           uint64           `json:"min_log_number,omitempty"`
+	SafeToPruneBefore      uint64           `json:"safe_to_prune_before,omitempty"`
 	OperatorHistory        []OperatorPeriod `json:"operator_history"`
 	StateHistory           []StatePeriod    `json:"state_history,omitempty"`
 }
@@ -51,10 +62,11 @@ type OperatorPeriod struct {
 	Start time.Time `json:"operator_start"`
 }
 
-// StatePeriod records when a mirror entered a state (e.g. USABLE, FROZEN).
+// StatePeriod records when a cosigner entered a state (e.g. USABLE, FROZEN).
 type StatePeriod struct {
-	State string    `json:"state"`
-	Start time.Time `json:"state_start"`
+	State       string    `json:"state"`
+	Start       time.Time `json:"state_start"`
+	FinalSerial uint64    `json:"final_serial,omitempty"` // FROZEN issuers only; inclusive
 }
 
 // ParseCosignerList parses Chrome's cosigners.json.
@@ -86,14 +98,14 @@ func ParseLandmarks(doc []byte) (*LandmarkSequence, error) {
 	return nil, ErrNotImplemented
 }
 
-// CertProfile is a CA's machine-readable certificate profile. The CQRP does
-// not define a schema yet, so this format is provisional.
+// CertProfile is a CA's published certificate profile (CQRP 2.3.2). The CQRP
+// does not define a structured format yet, so this format is provisional.
 type CertProfile struct {
-	// TODO: Per field and extension: presence (MUST/MAY/MUST NOT),
+	// TODO: Per field and extension: presence (always, never or optional),
 	// criticality, permitted values, encodings, ordering and cardinality.
 }
 
-// ParseCertProfile parses a CA's machine-readable certificate profile.
+// ParseCertProfile parses a CA's published certificate profile.
 func ParseCertProfile(data []byte) (*CertProfile, error) {
 	// TODO: Define the profile format and parse it.
 	return nil, ErrNotImplemented

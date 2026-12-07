@@ -14,12 +14,13 @@ func LintStandalone(der []byte, ctx *Context) []Finding {
 
 	// --- CQRP 2.4.5: Criteria for Chrome Usability ---
 
-	// TODO [CQRP 2.4.5]: signatures MUST contain at least 2 cosignatures.
-	// TODO [CQRP 2.4.5]: One cosignature MUST be from the MTC CA Operator
-	// (cosigner_id equals the issuer's CA ID).
+	// TODO [CQRP 2.4.5]: signatures MUST contain at least 2 valid subtree
+	// signatures over the covering subtree.
+	// TODO [CQRP 2.4.5]: One cosignature MUST be from the MTC CA Operator's CA
+	// cosigner (cosigner_id equals the issuer's CA ID).
 	// TODO [CQRP 2.4.5] (ctx.Cosigners): One cosignature MUST be from a
-	// Chrome-recognized mirror whose operator_history differs from the
-	// issuer's operator at ctx.Now.
+	// Chrome-recognized mirror not operated by or affiliated with the issuer's
+	// operator (per operator_history at ctx.Now).
 	// TODO [CQRP 3.3] (ctx.Cosigners, ctx.Now): Counted mirrors MUST be in the
 	// USABLE state, or FROZEN with the cosignature predating the freeze.
 	// TODO [CQRP 2.6.2, 3.1; mtc-tlog Cosigners]: CA and mirror cosigners
