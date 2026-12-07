@@ -89,6 +89,9 @@ func lintCertificate(der []byte, ctx *Context) []Finding {
 	// certificate's subjectPublicKeyInfo.
 	// TODO (ctx.Cosigners): Before verifying, check each ctx.CosignerKeys
 	// entry's SHA-256 against key_sha256 for the cosigner with that base_id.
+	// TODO [Info] (ctx.Cosigners): Emit one finding per cosignature, e.g.
+	// "Cosignature from Sectigo Log 1 detected" (friendly_name), falling back
+	// to the cosigner_id when unrecognized.
 
 	return findings
 }

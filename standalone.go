@@ -5,6 +5,9 @@ package mtclint
 func LintStandalone(der []byte, ctx *Context) []Finding {
 	findings := lintCertificate(der, ctx)
 
+	// TODO [Info]: Emit "Standalone MTC detected" with the log number, index
+	// and subtree.
+
 	// --- MTC: Standalone Certificates ---
 
 	// TODO [MTC Standalone Certificates]: signatures is expected to be

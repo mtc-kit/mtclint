@@ -8,9 +8,10 @@ package mtclint
 type Severity int
 
 const (
-	Notice  Severity = iota
-	Warning          // SHOULD / SHOULD NOT / RECOMMENDED violations
-	Error            // MUST / MUST NOT / SHALL violations
+	Info Severity = iota // informational, e.g. "Standalone MTC detected"
+	Notice
+	Warning // SHOULD / SHOULD NOT / RECOMMENDED violations
+	Error   // MUST / MUST NOT / SHALL violations
 )
 
 // Source identifies the document a requirement comes from.
@@ -21,7 +22,8 @@ const (
 	SourceCQRP Source = "Chrome Quantum-resistant Root Program Policy"
 )
 
-// Finding is a single lint result.
+// Finding is a single lint result. Info findings may leave Source and Section
+// empty.
 type Finding struct {
 	Severity Severity
 	Source   Source

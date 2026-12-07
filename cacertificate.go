@@ -5,6 +5,9 @@ package mtclint
 func LintCACertificate(der []byte, ctx *Context) []Finding {
 	var findings []Finding
 
+	// TODO [Info]: Emit "MTC CA certificate detected" with the CA ID and
+	// [minSerial, maxSerial], plus the issuer's friendly_name from ctx.Cosigners.
+
 	// --- MTC: Representing Certification Authorities ---
 
 	// TODO [MTC Representing CAs; RFC 5280]: Fields and extensions not covered
