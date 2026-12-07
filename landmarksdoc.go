@@ -37,10 +37,10 @@ func LintLandmarks(doc []byte, ctx *Context) []Finding {
 
 	// TODO [CQRP 2.6.2] (ctx.CACert, ctx.Cosigners, ctx.Now): Active landmarks
 	// were allocated within one max_cert_lifetime, so there MUST NOT be more
-	// than 220 (7-day key) or 370 (47-day key).
+	// than 220 (max_cert_lifetime up to 7 days) or 370 (up to 47 days).
 	// TODO [CQRP 2.6.2] (ctx.CACert, ctx.Cosigners): Landmarks SHOULD be
-	// generated approximately every hour (7-day keys) or every 4 hours (47-day
-	// keys), visible as gaps between expiry times.
+	// generated approximately every hour (max_cert_lifetime up to 7 days) or
+	// every 4 hours (over 7 days), visible as gaps between expiry times.
 
 	// --- mtc-tlog: Landmarks (HTTP) ---
 

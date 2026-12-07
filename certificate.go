@@ -40,8 +40,10 @@ func lintCertificate(der []byte, ctx *Context) []Finding {
 	// certificate's subject.
 	// TODO [CQRP 2.5.1.3] (ctx.Cosigners): log_number below the issuer's
 	// min_log_number in cosigners.json will not be trusted by Chrome.
-	// TODO [CQRP 2.5.1.3]: log_number MUST NOT exceed 4; Chrome only trusts
-	// issuance log numbers 0 through 4.
+	// TODO [CQRP 2.5.1.3]: log_number MUST NOT exceed 5; Chrome only trusts
+	// issuance log numbers 1 through 5.
+	// TODO [CQRP Key Sunset] (ctx.Cosigners): If the issuer is FROZEN,
+	// serialNumber above its final_serial will not be trusted by Chrome.
 	// TODO [CQRP 2.4.3.2]: Do not apply the BR 7.1.2.1 serial number CSPRNG
 	// entropy check; MTC CAs are exempt.
 
