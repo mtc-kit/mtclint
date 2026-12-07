@@ -6,6 +6,8 @@ package mtclint
 func LintLandmarks(doc []byte, ctx *Context) []Finding {
 	var findings []Finding
 
+	// TODO [Info]: Emit latest_landmark and the number of active landmarks.
+
 	// --- mtc-tlog: Landmarks ---
 
 	// TODO [mtc-tlog Landmarks]: Every line, including the last, MUST be

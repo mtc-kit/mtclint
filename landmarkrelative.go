@@ -6,6 +6,9 @@ package mtclint
 func LintLandmarkRelative(der []byte, ctx *Context) []Finding {
 	findings := lintCertificate(der, ctx)
 
+	// TODO [Info] (ctx.Landmarks): Emit "Landmark-relative MTC detected" with
+	// the log number, index, subtree and landmark number.
+
 	// --- MTC: Landmark-Relative Certificates ---
 
 	// TODO [MTC Constructing Landmark-Relative Certificates] (ctx.Landmarks):

@@ -5,6 +5,8 @@ package mtclint
 func LintMTCLogEntry(entry []byte, ctx *Context) []Finding {
 	var findings []Finding
 
+	// TODO [Info]: Emit the entry type (null_entry or tbs_cert_entry).
+
 	// --- MTC: Log Entries ---
 
 	// TODO [MTC Log Entries]: The MTCLogEntry MUST NOT exceed 65535 bytes.
